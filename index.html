@@ -1,243 +1,273 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Our Team</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              serif: ['"Noto Serif TC"', '"Playfair Display"', 'serif'],
-            },
-            colors: {
-              'paper': '#F9F7F2',
-              'ink': '#1F1F1F',
-              'subtle': '#5A5A5A',
-            }
-          }
+<!-- ================================================================================== -->
+<!-- START OF WORDPRESS WIDGET CODE -->
+<!-- Copy everything from here down into your WordPress 'Custom HTML' block -->
+<!-- ================================================================================== -->
+
+<!-- 1. External Dependencies (React, ReactDOM, Babel, Tailwind) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- 2. Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- 3. Tailwind & Style Configuration -->
+<script>
+  tailwind.config = {
+    // 'important' ensures our styles override WordPress theme styles
+    important: '#team-showcase-app', 
+    corePlugins: {
+      preflight: false, // Disables global reset to protect your other WP menu/footer styles
+    },
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Noto Serif TC"', '"Playfair Display"', 'serif'],
+        },
+        colors: {
+          'paper': '#F9F7F2',
+          'ink': '#1F1F1F',
+          'subtle': '#5A5A5A',
         }
       }
-    </script>
-    <style>
-      body {
-        background-color: #F9F7F2;
-        color: #1F1F1F;
-      }
-    </style>
-    <script type="importmap">
-      {
-        "imports": {
-          "react": "https://esm.sh/react@18.2.0",
-          "react-dom/client": "https://esm.sh/react-dom@18.2.0/client"
-        }
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="text/babel" data-type="module">
-      import React from 'react';
-      import { createRoot } from 'react-dom/client';
+    }
+  }
+</script>
 
-      // --- Components ---
+<style>
+  /* Scoped Reset: Only applies to our widget, not the rest of the site */
+  #team-showcase-app {
+    font-family: "Noto Serif TC", "Playfair Display", serif;
+    background-color: #F9F7F2;
+    color: #1F1F1F;
+    box-sizing: border-box;
+    line-height: 1.5;
+    width: 100%;
+    display: block; 
+    position: relative;
+    /* Ensure local font assignment overrides theme defaults */
+    font-weight: 400; 
+  }
+  
+  /* Reset child elements within the app */
+  #team-showcase-app *, 
+  #team-showcase-app *::before, 
+  #team-showcase-app *::after {
+    box-sizing: inherit;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+  }
+  
+  /* Fix image behavior */
+  #team-showcase-app img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0; /* Remove default WP margins */
+  }
+</style>
 
-      const MemberCard = ({ member }) => {
-        const isLarge = member.layout === 'large';
+<!-- 4. The Container (React mounts here) -->
+<div id="team-showcase-app">
+  <div style="padding: 40px; text-align: center; color: #999; font-family: sans-serif;">
+    Loading Team Showcase...
+  </div>
+</div>
 
-        return (
-          <div className={`flex flex-col ${isLarge ? 'items-center text-center' : 'items-start text-left'} w-full group`}>
-            {/* Image Container */}
-            <div 
-              className={`overflow-hidden relative bg-[#E6DDD2] mb-7 transition-transform duration-700 ease-out hover:scale-[1.01] ${member.imageShapeClass}`}
-              style={{
-                width: '100%',
-                maxWidth: isLarge ? '360px' : '100%',
-                aspectRatio: '5/6', // Consistent portrait aspect ratio for all
-              }}
-            >
-              <img
-                src={member.imageUrl}
-                alt={member.name}
-                className="w-full h-full object-cover mix-blend-multiply opacity-[0.95] contrast-[1.05] sepia-[0.1] brightness-[1.02]"
-              />
-            </div>
+<!-- 5. Application Script -->
+<script type="text/babel">
+  // Get React from the global scope (UMD)
+  const { useState, useEffect } = React;
+  const { createRoot } = ReactDOM;
 
-            {/* Text Content */}
-            <div className={`w-full ${isLarge ? 'max-w-[360px]' : 'max-w-full'}`}>
-              
-              {/* Name and Role - Unified Style */}
-              <div className={`${isLarge ? 'mb-2' : 'mb-1'}`}>
-                <h3 className={`font-serif font-bold text-ink ${isLarge ? 'text-2xl tracking-wider' : 'text-lg tracking-wide'}`}>
-                  {member.name} • {member.role}
-                </h3>
-              </div>
-              
-              {/* SubRole / Founder Label */}
-              {member.subRole && (
-                <p className={`font-serif text-ink tracking-widest uppercase opacity-80 ${isLarge ? 'text-[11px] font-bold' : 'text-[13px] font-medium mt-1'}`}>
-                  {member.subRole}
-                </p>
-              )}
+  // --- Components ---
 
-              {/* Editorial Description (Only for Large/Founders) */}
-              {isLarge && (
-                <div className="mt-12 flex flex-col items-center">
-                  {(member.quoteTitle || member.quoteSubtitle) && (
-                    <div className="mb-6 space-y-2">
-                      {member.quoteTitle && (
-                        <h4 className="font-serif font-bold text-sm tracking-[0.15em] text-ink">
-                          {member.quoteTitle}
-                        </h4>
-                      )}
-                      {member.quoteSubtitle && (
-                        <p className="font-serif text-xs tracking-wider text-subtle font-medium">
-                          {member.quoteSubtitle}
-                        </p>
-                      )}
-                    </div>
+  const MemberCard = ({ member }) => {
+    const isLarge = member.layout === 'large';
+
+    return (
+      <div className={`flex flex-col ${isLarge ? 'items-center text-center' : 'items-start text-left'} w-full group`}>
+        {/* Image Container */}
+        <div 
+          className={`overflow-hidden relative bg-[#E6DDD2] mb-7 transition-transform duration-700 ease-out hover:scale-[1.01] ${member.imageShapeClass}`}
+          style={{
+            width: '100%',
+            maxWidth: isLarge ? '360px' : '100%',
+            aspectRatio: '5/6', 
+          }}
+        >
+          <img
+            src={member.imageUrl}
+            alt={member.name}
+            className="w-full h-full object-cover mix-blend-multiply opacity-[0.95] contrast-[1.05] sepia-[0.1] brightness-[1.02]"
+          />
+        </div>
+
+        {/* Text Content */}
+        <div className={`w-full ${isLarge ? 'max-w-[360px]' : 'max-w-full'}`}>
+          
+          {/* Name and Role */}
+          <div className={`${isLarge ? 'mb-2' : 'mb-1'}`}>
+            <h3 className={`font-serif font-bold text-ink ${isLarge ? 'text-2xl tracking-wider' : 'text-lg tracking-wide'} m-0`}>
+              {member.name} • {member.role}
+            </h3>
+          </div>
+          
+          {/* SubRole */}
+          {member.subRole && (
+            <p className={`font-serif text-ink tracking-widest uppercase opacity-80 ${isLarge ? 'text-[11px] font-bold' : 'text-[13px] font-medium mt-1'} m-0`}>
+              {member.subRole}
+            </p>
+          )}
+
+          {/* Description */}
+          {isLarge && (
+            <div className="mt-12 flex flex-col items-center">
+              {(member.quoteTitle || member.quoteSubtitle) && (
+                <div className="mb-6 space-y-2">
+                  {member.quoteTitle && (
+                    <h4 className="font-serif font-bold text-sm tracking-[0.15em] text-ink m-0">
+                      {member.quoteTitle}
+                    </h4>
                   )}
-
-                  {member.description && member.description.length > 0 && (
-                    <div className="space-y-1.5 w-full">
-                      {member.description.map((paragraph, index) => (
-                        <p 
-                          key={index} 
-                          className="text-[11px] leading-[1.8] text-[#333333] font-serif font-medium tracking-wide"
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
+                  {member.quoteSubtitle && (
+                    <p className="font-serif text-xs tracking-wider text-subtle font-medium m-0">
+                      {member.quoteSubtitle}
+                    </p>
                   )}
                 </div>
               )}
+
+              {member.description && member.description.length > 0 && (
+                <div className="space-y-1.5 w-full">
+                  {member.description.map((paragraph, index) => (
+                    <p 
+                      key={index} 
+                      className="text-[11px] leading-[1.8] text-[#333333] font-serif font-medium tracking-wide m-0"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  // --- Data ---
+  
+  const teamMembers = [
+    {
+      id: 'alice',
+      name: '絲 Alice',
+      role: '運營總監',
+      subRole: '創始人',
+      imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=988&auto=format&fit=crop', 
+      layout: 'large',
+      imageShapeClass: 'rounded-br-[50%]',
+      quoteTitle: '蓉 眼中的絲',
+      quoteSubtitle: '以真摯的熱情打動人心',
+      description: [
+        '絲總帶著一種讓人安心的明亮氣場，樂觀、外向，',
+        '與誰都能自然地聊起來。',
+        '她像是一扇窗，為我打開另一個世界的風景，',
+        '也讓我看見生活與設計的細膩交織。',
+        '絲的存在提醒我：設計的本質，就是理解世界，理解人心。',
+        '期許未來我們永遠保有初心——不辜負每位找絲蓉設計的有緣人！'
+      ]
+    },
+    {
+      id: 'along',
+      name: '蓉 Along',
+      role: '設計總監',
+      subRole: '創始人',
+      imageUrl: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070&auto=format&fit=crop', 
+      layout: 'large',
+      imageShapeClass: 'rounded-tl-[50%]',
+      quoteTitle: '絲 眼中的蓉',
+      quoteSubtitle: '令人動容的匠心堅持',
+      description: [
+        '蓉總是以細膩踏實的態度對待每一件事，靜靜地思考細節——打磨完善。',
+        '她自有節奏，從容不迫，遇到挑戰時能冷靜分析，步步為營。',
+        '她不張揚，卻用堅定與專注，讓人願意追隨她的腳步。',
+        '蓉對我而言，是堅實可靠的後盾、是向下扎根與向上發展的底氣。',
+        '與妳並肩同行是我最大的幸運。'
+      ]
+    },
+    {
+      id: 'golden',
+      name: 'Golden 黃',
+      role: '股東',
+      subRole: '永豐投顧總經理',
+      imageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop', 
+      layout: 'small',
+      imageShapeClass: 'rounded-tr-[50%]',
+    },
+    {
+      id: 'panny',
+      name: 'Panny',
+      role: '財務總監',
+      imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1061&auto=format&fit=crop', 
+      layout: 'small',
+      imageShapeClass: 'rounded-br-[50%]',
+    },
+    {
+      id: 'chanan',
+      name: 'Chanan',
+      role: '業務拓展經理',
+      imageUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=987&auto=format&fit=crop', 
+      layout: 'small',
+      imageShapeClass: 'rounded-tr-[50%]',
+    }
+  ];
+
+  // --- Main App ---
+
+  const App = () => {
+    const largeMembers = teamMembers.filter(m => m.layout === 'large');
+    const smallMembers = teamMembers.filter(m => m.layout === 'small');
+
+    return (
+      <div className="w-full bg-[#FBF9F6] py-24 px-6 md:px-12 lg:px-20 flex flex-col items-center">
+        <main className="max-w-[1024px] w-full">
+          
+          {/* Top Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-24 mb-32 items-start justify-items-center">
+            {largeMembers.map(member => (
+              <MemberCard key={member.id} member={member} />
+            ))}
           </div>
-        );
-      };
 
-      // --- Data ---
-
-      const teamMembers = [
-        // Top Row (Founders)
-        {
-          id: 'alice',
-          name: '絲 Alice',
-          role: '運營總監',
-          subRole: '創始人',
-          imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=988&auto=format&fit=crop', 
-          layout: 'large',
-          imageShapeClass: 'rounded-br-[50%]',
-          quoteTitle: '蓉 眼中的絲',
-          quoteSubtitle: '以真摯的熱情打動人心',
-          description: [
-            '絲總帶著一種讓人安心的明亮氣場，樂觀、外向，',
-            '與誰都能自然地聊起來。',
-            '她像是一扇窗，為我打開另一個世界的風景，',
-            '也讓我看見生活與設計的細膩交織。',
-            '絲的存在提醒我：設計的本質，就是理解世界，理解人心。',
-            '期許未來我們永遠保有初心——不辜負每位找絲蓉設計的有緣人！'
-          ]
-        },
-        {
-          id: 'along',
-          name: '蓉 Along',
-          role: '設計總監',
-          subRole: '創始人',
-          imageUrl: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070&auto=format&fit=crop', 
-          layout: 'large',
-          imageShapeClass: 'rounded-tl-[50%]',
-          quoteTitle: '絲 眼中的蓉',
-          quoteSubtitle: '令人動容的匠心堅持',
-          description: [
-            '蓉總是以細膩踏實的態度對待每一件事，靜靜地思考細節——打磨完善。',
-            '她自有節奏，從容不迫，遇到挑戰時能冷靜分析，步步為營。',
-            '她不張揚，卻用堅定與專注，讓人願意追隨她的腳步。',
-            '蓉對我而言，是堅實可靠的後盾、是向下扎根與向上發展的底氣。',
-            '與妳並肩同行是我最大的幸運。'
-          ]
-        },
-        // Bottom Row (Management)
-        {
-          id: 'golden',
-          name: 'Golden 黃',
-          role: '股東',
-          subRole: '永豐投顧總經理',
-          imageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop', 
-          layout: 'small',
-          imageShapeClass: 'rounded-tr-[50%]',
-        },
-        {
-          id: 'panny',
-          name: 'Panny',
-          role: '財務總監',
-          imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1061&auto=format&fit=crop', 
-          layout: 'small',
-          imageShapeClass: 'rounded-br-[50%]',
-        },
-        {
-          id: 'chanan',
-          name: 'Chanan',
-          role: '業務拓展經理',
-          imageUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=987&auto=format&fit=crop', 
-          layout: 'small',
-          imageShapeClass: 'rounded-tr-[50%]',
-        }
-      ];
-
-      // --- Main App ---
-
-      const App = () => {
-        const largeMembers = teamMembers.filter(m => m.layout === 'large');
-        const smallMembers = teamMembers.filter(m => m.layout === 'small');
-
-        return (
-          <div className="min-h-screen w-full bg-[#FBF9F6] py-24 px-6 md:px-12 lg:px-20 flex flex-col items-center">
-            <main className="max-w-[1024px] w-full">
-              
-              {/* Top Section: Founders */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-24 mb-32 items-start justify-items-center">
-                {largeMembers.map(member => (
-                  <MemberCard key={member.id} member={member} />
-                ))}
-              </div>
-
-              {/* Bottom Section: Management */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16 px-4 md:px-4 items-start">
-                {smallMembers.map(member => (
-                  <MemberCard key={member.id} member={member} />
-                ))}
-              </div>
-
-            </main>
-
-            <footer className="mt-32 text-[#A0A0A0] text-[10px] tracking-widest font-serif opacity-50 uppercase text-center w-full">
-              © 2024 Team Introduction
-            </footer>
+          {/* Bottom Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16 px-4 md:px-4 items-start">
+            {smallMembers.map(member => (
+              <MemberCard key={member.id} member={member} />
+            ))}
           </div>
-        );
-      };
 
-      // --- Mount ---
+        </main>
 
-      const rootElement = document.getElementById('root');
-      if (!rootElement) {
-        throw new Error("Could not find root element to mount to");
-      }
+        <footer className="mt-32 text-[#A0A0A0] text-[10px] tracking-widest font-serif opacity-50 uppercase text-center w-full">
+          © 2024 Team Introduction
+        </footer>
+      </div>
+    );
+  };
 
-      const root = createRoot(rootElement);
-      root.render(
-        <React.StrictMode>
-          <App />
-        </React.StrictMode>
-      );
-    </script>
-  </body>
-</html>
+  // --- Mount ---
+  
+  // We use a safe check to ensure the element exists before mounting
+  const rootElement = document.getElementById('team-showcase-app');
+  if (rootElement) {
+    const root = createRoot(rootElement);
+    root.render(<App />);
+  } else {
+    console.error("Error: Element #team-showcase-app not found. The widget cannot render.");
+  }
+</script>
+<!-- END OF WORDPRESS WIDGET CODE -->
